@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management System - Use Case Design</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="style.css" />
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#home" class="logo">
+            <i class="fas fa-book-open"></i>
+            <span>Library Management System</span>
+          </a>
+          
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          
+          <ul class="nav-links" id="mainNav">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#usecases">Use Cases</a></li>
+            <li><a href="#librarian">Librarian</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#demo">Demo</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>Library Management System</h1>
+        <p>
+          An interactive educational guide to understanding use case design,
+          system architecture, and implementation of a modern library management
+          system.
+        </p>
+        <a href="#overview" class="cta-button" id="exploreButton"
+          >Explore Use Cases <i class="fas fa-arrow-down"></i
+        ></a>
+      </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <h2><i class="fas fa-project-diagram"></i> System Overview</h2>
+          <p>
+            Library Management Systems (LMS) automate library operations,
+            enhancing accessibility and efficiency for both patrons and staff.
+          </p>
+        </div>
+
+        <div class="diagram-container animate-on-scroll">
+          <div class="diagram-title">
+            <i class="fas fa-sitemap"></i>
+            <h3>Use Case Diagram</h3>
+          </div>
+
+          <div class="use-case-diagram">
+            <div class="actors">
+              <div class="actor student" data-actor="student">
+                <div class="actor-icon">
+                  <i class="fas fa-user-graduate"></i>
+                </div>
+                <h4>Student</h4>
+                <p>Primary User</p>
+              </div>
+
+              <div class="actor librarian" data-actor="librarian">
+                <div class="actor-icon">
+                  <i class="fas fa-user-tie"></i>
+                </div>
+                <h4>Librarian</h4>
+                <p>Administrator</p>
+              </div>
+
+              <div class="actor system" data-actor="system">
+                <div class="actor-icon">
+                  <i class="fas fa-server"></i>
+                </div>
+                <h4>System</h4>
+                <p>Backend</p>
+              </div>
+            </div>
+
+            <div class="use-cases">
+              <div class="use-case login" data-usecase="login">
+                <div class="use-case-icon">
+                  <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <h4>Login</h4>
+                <p>Authentication</p>
+              </div>
+
+              <div class="use-case search" data-usecase="search">
+                <div class="use-case-icon">
+                  <i class="fas fa-search"></i>
+                </div>
+                <h4>Search Books</h4>
+                <p>Find resources</p>
+              </div>
+
+              <div class="use-case borrow" data-usecase="borrow">
+                <div class="use-case-icon">
+                  <i class="fas fa-book-reader"></i>
+                </div>
+                <h4>Borrow Books</h4>
+                <p>Checkout process</p>
+              </div>
+
+              <div class="use-case return" data-usecase="return">
+                <div class="use-case-icon">
+                  <i class="fas fa-undo-alt"></i>
+                </div>
+                <h4>Return Books</h4>
+                <p>Return process</p>
+              </div>
+
+              <div class="use-case manage" data-usecase="manage">
+                <div class="use-case-icon">
+                  <i class="fas fa-tasks"></i>
+                </div>
+                <h4>Manage Books</h4>
+                <p>CRUD operations</p>
+              </div>
+            </div>
+
+            <div class="connections">
+              <!-- Connection lines will be drawn with JS -->
+            </div>
+          </div>
+
+          <div
+            class="actor-info"
+            id="actorInfo"
+            style="
+              display: none;
+              margin-top: 20px;
+              padding: 15px;
+              background-color: rgba(74, 111, 165, 0.05);
+              border-radius: var(--radius-sm);
+            "
+          >
+            <h4 id="actorName"></h4>
+            <p id="actorDescription"></p>
+          </div>
+        </div>
+
+        <div class="system-description animate-on-scroll">
+          <p>
+            A Library Management System (LMS) is essential for modern libraries
+            to efficiently manage resources, streamline operations, and enhance
+            user experience. It handles cataloging, circulation, acquisition,
+            and reporting while providing secure access to both patrons and
+            staff.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="usecases">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <h2><i class="fas fa-list-alt"></i> Key Use Cases</h2>
+          <p>
+            Explore detailed scenarios of core LMS functionalities with goal,
+            preconditions, success scenarios, and error flows.
+          </p>
+        </div>
+
+        <div class="use-case-details animate-on-scroll" id="loginDetails">
+          <div class="use-case-header">
+            <h3><i class="fas fa-sign-in-alt"></i> Login Authentication</h3>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="use-case-content">
+            <div class="details-grid">
+              <div class="detail-card">
+                <h4><i class="fas fa-bullseye"></i> Goal</h4>
+                <p>
+                  Allow authorized users (students and librarians) to securely
+                  access the system with valid credentials.
+                </p>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-clipboard-check"></i> Preconditions</h4>
+                <ul class="flow-list">
+                  <li>User must have a registered account</li>
+                  <li>System must be accessible and running</li>
+                  <li>User must be on the login page</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-road"></i> Main Success Scenario</h4>
+                <ul class="flow-list">
+                  <li>User navigates to login page</li>
+                  <li>
+                    User enters valid credentials (username/email and password)
+                  </li>
+                  <li>System validates credentials against database</li>
+                  <li>
+                    System grants access based on user role (student or
+                    librarian)
+                  </li>
+                  <li>User is redirected to appropriate dashboard</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4>
+                  <i class="fas fa-exclamation-triangle"></i> Alternative/Error
+                  Flows
+                </h4>
+                <ul class="flow-list error-flow">
+                  <li>Invalid credentials: System shows error message</li>
+                  <li>
+                    Account locked: System informs user and suggests password
+                    reset
+                  </li>
+                  <li>Network issues: System displays connection error</li>
+                  <li>Session timeout: User is redirected to login page</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="use-case-details animate-on-scroll" id="searchDetails">
+          <div class="use-case-header">
+            <h3><i class="fas fa-search"></i> Search for Books</h3>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="use-case-content">
+            <div class="details-grid">
+              <div class="detail-card">
+                <h4><i class="fas fa-bullseye"></i> Goal</h4>
+                <p>
+                  Enable users to find books and resources using various search
+                  criteria with accurate, fast results.
+                </p>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-clipboard-check"></i> Preconditions</h4>
+                <ul class="flow-list">
+                  <li>User must be logged into the system</li>
+                  <li>Book catalog must be populated and indexed</li>
+                  <li>Search functionality must be available</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-road"></i> Main Success Scenario</h4>
+                <ul class="flow-list">
+                  <li>User navigates to search page or uses search bar</li>
+                  <li>
+                    User enters search criteria (title, author, ISBN, keyword)
+                  </li>
+                  <li>System queries database and returns matching results</li>
+                  <li>
+                    User views results with relevant details (availability,
+                    location)
+                  </li>
+                  <li>User can select a book for more details or to borrow</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4>
+                  <i class="fas fa-exclamation-triangle"></i> Alternative/Error
+                  Flows
+                </h4>
+                <ul class="flow-list error-flow">
+                  <li>
+                    No results found: System suggests alternative searches
+                  </li>
+                  <li>
+                    Invalid search criteria: System validates and prompts
+                    correction
+                  </li>
+                  <li>Database connection error: System shows error message</li>
+                  <li>Slow response: System shows loading indicator</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="use-case-details animate-on-scroll" id="borrowDetails">
+          <div class="use-case-header">
+            <h3><i class="fas fa-book-reader"></i> Borrow Books</h3>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="use-case-content">
+            <div class="details-grid">
+              <div class="detail-card">
+                <h4><i class="fas fa-bullseye"></i> Goal</h4>
+                <p>
+                  Allow users to borrow available books from the library,
+                  updating inventory and user records.
+                </p>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-clipboard-check"></i> Preconditions</h4>
+                <ul class="flow-list">
+                  <li>User must be logged in and have a valid account</li>
+                  <li>Book must be available in the library inventory</li>
+                  <li>User must not have exceeded borrowing limits</li>
+                  <li>User must have no outstanding fines</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-road"></i> Main Success Scenario</h4>
+                <ul class="flow-list">
+                  <li>User searches and selects a book to borrow</li>
+                  <li>System checks book availability and user eligibility</li>
+                  <li>User confirms borrowing request</li>
+                  <li>System updates book status to "checked out"</li>
+                  <li>
+                    System records due date and updates user's borrowing history
+                  </li>
+                  <li>Confirmation receipt is generated</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4>
+                  <i class="fas fa-exclamation-triangle"></i> Alternative/Error
+                  Flows
+                </h4>
+                <ul class="flow-list error-flow">
+                  <li>
+                    Book not available: System suggests reservation option
+                  </li>
+                  <li>
+                    Borrowing limit exceeded: System blocks further borrowing
+                  </li>
+                  <li>
+                    Outstanding fines: User must clear fines before borrowing
+                  </li>
+                  <li>
+                    Technical error: Transaction fails and system logs error
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="use-case-details animate-on-scroll" id="returnDetails">
+          <div class="use-case-header">
+            <h3><i class="fas fa-undo-alt"></i> Return Books</h3>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="use-case-content">
+            <div class="details-grid">
+              <div class="detail-card">
+                <h4><i class="fas fa-bullseye"></i> Goal</h4>
+                <p>
+                  Allow users to return borrowed books and update system
+                  records, handling late returns and fines if applicable.
+                </p>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-clipboard-check"></i> Preconditions</h4>
+                <ul class="flow-list">
+                  <li>User must have borrowed books from the library</li>
+                  <li>Books must be physically present for return</li>
+                  <li>Librarian must be logged in (for manual processing)</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-road"></i> Main Success Scenario</h4>
+                <ul class="flow-list">
+                  <li>
+                    User brings books to return desk or uses self-return kiosk
+                  </li>
+                  <li>System scans book barcode or RFID tag</li>
+                  <li>System verifies book was borrowed by the user</li>
+                  <li>System updates inventory, marks book as available</li>
+                  <li>
+                    If applicable, system calculates and applies any fines
+                  </li>
+                  <li>Transaction is recorded and receipt is generated</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4>
+                  <i class="fas fa-exclamation-triangle"></i> Alternative/Error
+                  Flows
+                </h4>
+                <ul class="flow-list error-flow">
+                  <li>
+                    Damaged book: Librarian assesses damage and applies fees
+                  </li>
+                  <li>Late return: System automatically calculates fine</li>
+                  <li>
+                    Unrecognized book: System alerts librarian for manual
+                    processing
+                  </li>
+                  <li>
+                    Book not checked out: System shows error and rejects return
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="use-case-details animate-on-scroll" id="manageDetails">
+          <div class="use-case-header">
+            <h3><i class="fas fa-tasks"></i> Manage Books</h3>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="use-case-content">
+            <div class="details-grid">
+              <div class="detail-card">
+                <h4><i class="fas fa-bullseye"></i> Goal</h4>
+                <p>
+                  Allow librarians to manage the book catalog through CRUD
+                  (Create, Read, Update, Delete) operations.
+                </p>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-clipboard-check"></i> Preconditions</h4>
+                <ul class="flow-list">
+                  <li>
+                    Librarian must be logged in with administrative privileges
+                  </li>
+                  <li>
+                    System must be accessible and database connection
+                    established
+                  </li>
+                  <li>
+                    Librarian must have appropriate permissions for catalog
+                    management
+                  </li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-road"></i> Main Success Scenario</h4>
+                <ul class="flow-list">
+                  <li>Librarian navigates to catalog management interface</li>
+                  <li>
+                    System displays current book catalog with search/filter
+                    options
+                  </li>
+                  <li>Librarian selects operation (add, edit, delete)</li>
+                  <li>System validates input and processes request</li>
+                  <li>Database is updated with changes</li>
+                  <li>Confirmation message displayed to librarian</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4>
+                  <i class="fas fa-exclamation-triangle"></i> Alternative/Error
+                  Flows
+                </h4>
+                <ul class="flow-list error-flow">
+                  <li>
+                    Invalid data input: System validates and shows error
+                    messages
+                  </li>
+                  <li>
+                    Duplicate entry: System detects and prevents duplication
+                  </li>
+                  <li>
+                    Permission denied: System restricts unauthorized operations
+                  </li>
+                  <li>
+                    Database error: System logs error and notifies administrator
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+              <div class="use-case-details animate-on-scroll" id="loginDetails">
+          <div class="use-case-header">
+            <h3><i class="fas fa-sign-in-alt"></i> Logout Session</h3>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="use-case-content">
+            <div class="details-grid">
+              <div class="detail-card">
+                <h4><i class="fas fa-bullseye"></i> Goal</h4>
+                <p>
+                  Allow authorized users to log out from the system
+                </p>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-clipboard-check"></i> Preconditions</h4>
+                <ul class="flow-list">
+                  <li>User must have a registered account</li>
+                  <li>System must be accessible and running</li>
+                  <li>User must be on the logout page</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4><i class="fas fa-road"></i> Main Success Scenario</h4>
+                <ul class="flow-list">
+                  <li>User navigates to logout page</li>
+                  <li>
+                    User clicks ob logout
+                  </li>
+
+                  <li>User is redirected to Login Page</li>
+                </ul>
+              </div>
+              <div class="detail-card">
+                <h4>
+                  <i class="fas fa-exclamation-triangle"></i> Alternative/Error
+                  Flows
+                </h4>
+                <ul class="flow-list error-flow">
+                
+                  <li>Network issues: System displays connection error</li>
+                  <li>Session timeout: User is redirected to login page</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+    </section>
+
+    <!-- Librarian Section -->
+    <section id="librarian">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <h2><i class="fas fa-user-tie"></i> Librarian Capabilities</h2>
+          <p>
+            Administrative functions available to library staff for managing the
+            collection and user accounts.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <div class="capability-card animate-on-scroll">
+            <div class="capability-icon">
+              <i class="fas fa-book-medical"></i>
+            </div>
+            <h3>Add New Books</h3>
+            <p>
+              Catalog new acquisitions with ISBN, title, author, genre,
+              publication details, and location data.
+            </p>
+          </div>
+
+          <div class="capability-card animate-on-scroll">
+            <div class="capability-icon">
+              <i class="fas fa-edit"></i>
+            </div>
+            <h3>Update Book Information</h3>
+            <p>
+              Modify existing book records, update metadata, change status, or
+              correct catalog errors.
+            </p>
+          </div>
+
+          <div class="capability-card animate-on-scroll">
+            <div class="capability-icon">
+              <i class="fas fa-trash-alt"></i>
+            </div>
+            <h3>Remove Books</h3>
+            <p>
+              Decommission lost, damaged, or outdated materials from the active
+              collection with proper records.
+            </p>
+          </div>
+
+          <div class="capability-card animate-on-scroll">
+            <div class="capability-icon">
+              <i class="fas fa-users-cog"></i>
+            </div>
+            <h3>Manage User Accounts</h3>
+            <p>
+              Create, update, or deactivate patron accounts, manage permissions,
+              and handle special requests.
+            </p>
+          </div>
+
+          <div class="capability-card animate-on-scroll">
+            <div class="capability-icon">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3>Generate Reports</h3>
+            <p>
+              Create circulation reports, inventory analysis, usage statistics,
+              and financial summaries.
+            </p>
+          </div>
+
+          <div class="capability-card animate-on-scroll">
+            <div class="capability-icon">
+              <i class="fas fa-cog"></i>
+            </div>
+            <h3>System Configuration</h3>
+            <p>
+              Configure loan periods, fine structures, notification settings,
+              and system parameters.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Section -->
+    <section id="security">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <h2><i class="fas fa-shield-alt"></i> Security & Privacy</h2>
+          <p>
+            Robust security measures implemented to protect user data and ensure
+            system integrity.
+          </p>
+        </div>
+
+        <div class="security-container animate-on-scroll">
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-user-lock"></i>
+            </div>
+            <div>
+              <h3>Authentication & Authorization</h3>
+              <p>
+                Multi-factor authentication with role-based access control
+                (RBAC) ensures users only access permitted functions.
+              </p>
+            </div>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-key"></i>
+            </div>
+            <div>
+              <h3>Data Encryption</h3>
+              <p>
+                End-to-end encryption for sensitive data, both in transit (TLS
+                1.3) and at rest (AES-256).
+              </p>
+            </div>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-history"></i>
+            </div>
+            <div>
+              <h3>Audit Trails</h3>
+              <p>
+                Comprehensive logging of all system activities for security
+                monitoring and compliance reporting.
+              </p>
+            </div>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <div>
+              <h3>Data Protection</h3>
+              <p>
+                Regular backups, secure data disposal, and compliance with data
+                protection regulations (GDPR, FERPA).
+              </p>
+            </div>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <div>
+              <h3>Network Security</h3>
+              <p>
+                Firewalls, intrusion detection systems, and regular security
+                audits protect against external threats.
+              </p>
+            </div>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <div>
+              <h3>Privacy Controls</h3>
+              <p>
+                User consent management, anonymization of borrowing history, and
+                strict access controls on personal data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <h2><i class="fas fa-laptop-code"></i> Interactive Demo</h2>
+          <p>
+            Experience a simulated login process to understand the
+            authentication flow in the LMS.
+          </p>
+        </div>
+
+        <div class="demo-container animate-on-scroll">
+          <div class="demo-tabs">
+            <button class="demo-tab active" data-tab="login">
+              Login Simulation
+            </button>
+            <button class="demo-tab" data-tab="search">
+              Search Simulation
+            </button>
+            <button class="demo-tab" data-tab="return">
+              Return Simulation
+            </button>
+          </div>
+
+          <div class="demo-content">
+            <div class="demo-tab-content active" id="loginTab">
+              <div class="login-form">
+                <h3 style="margin-bottom: 20px; color: var(--primary)">
+                  Login to Library System
+                </h3>
+
+                <div class="form-group">
+                  <label for="userRole">Select User Role</label>
+                  <select id="userRole">
+                    <option value="student">Student</option>
+                    <option value="librarian">Librarian</option>
+                    <option value="admin">Administrator</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="username">Username / Email</label>
+                  <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username or email"
+                    value="student@university.edu"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="password">Password</label>
+                  <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    value="demo123"
+                  />
+                </div>
+
+                <button class="demo-button" id="loginBtn">
+                  Login to System
+                </button>
+
+                <div class="demo-result" id="loginResult">
+                  <h4><i class="fas fa-check-circle"></i> Login Successful!</h4>
+                  <p id="resultText">
+                    Welcome back! You have successfully logged into the Library
+                    Management System as a <strong>Student</strong>. You now
+                    have access to search for books, view your borrowing
+                    history, and manage your account.
+                  </p>
+                  <p style="margin-top: 10px">
+                    <strong>System Actions:</strong>
+                  </p>
+                  <ul class="flow-list">
+                    <li>Credentials validated against database</li>
+                    <li>User role permissions loaded</li>
+                    <li>Session token generated and stored securely</li>
+                    <li>Redirecting to appropriate dashboard...</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-tab-content" id="searchTab">
+              <h3 style="margin-bottom: 20px; color: var(--primary)">
+                Book Search Simulation
+              </h3>
+              <p>
+                This simulation demonstrates the search functionality of the
+                LMS. Try searching for different book criteria.
+              </p>
+              <div
+                style="
+                  margin-top: 30px;
+                  padding: 20px;
+                  background-color: rgba(74, 111, 165, 0.05);
+                  border-radius: var(--radius-sm);
+                "
+              >
+                <p>
+                  <strong
+                    >Simulated Search Results for "Data Structures":</strong
+                  >
+                </p>
+                <ul class="flow-list" style="margin-top: 15px">
+                  <li>
+                    Data Structures and Algorithms in Java - Available (3
+                    copies)
+                  </li>
+                  <li>
+                    Introduction to Algorithms - Checked out (Due: 2023-10-15)
+                  </li>
+                  <li>Data Structures Essentials - Available (1 copy)</li>
+                  <li>Advanced Data Structures - Available (2 copies)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="demo-tab-content" id="returnTab">
+              <h3 style="margin-bottom: 20px; color: var(--primary)">
+                Book Return Simulation
+              </h3>
+              <p>
+                This simulation demonstrates the book return process in the LMS.
+              </p>
+              <div
+                style="
+                  margin-top: 30px;
+                  padding: 20px;
+                  background-color: rgba(90, 155, 125, 0.05);
+                  border-radius: var(--radius-sm);
+                "
+              >
+                <p><strong>Simulated Return Process:</strong></p>
+                <ul class="flow-list" style="margin-top: 15px">
+                  <li>
+                    Book scanned: "Introduction to Algorithms" (ISBN:
+                    978-0262033848)
+                  </li>
+                  <li>Book verified as borrowed by current user</li>
+                  <li>Due date checked: 2023-10-15 (Returned on time)</li>
+                  <li>Inventory updated: Book status changed to "Available"</li>
+                  <li>User borrowing record updated</li>
+                  <li>Return confirmation generated</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Library Management System</h3>
+            <p>
+              An educational resource for understanding use case design and
+              system architecture of modern library management systems.
+            </p>
+            <p>
+              <i class="fas fa-graduation-cap"></i> Designed for academic
+              presentation and learning.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Key Features</h3>
+            <ul class="footer-links">
+              <li><a href="#overview">Interactive Use Case Diagrams</a></li>
+              <li><a href="#usecases">Detailed Use Case Analysis</a></li>
+              <li><a href="#librarian">Librarian Capabilities</a></li>
+              <li><a href="#security">Security & Privacy</a></li>
+              <li><a href="#demo">Interactive Demos</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Educational Resources</h3>
+            <ul class="footer-links">
+              <li><a href="#">System Design Principles</a></li>
+              <li><a href="#">Use Case Documentation</a></li>
+              <li><a href="#">UML Diagram Guide</a></li>
+              <li><a href="#">Library Science Basics</a></li>
+              <li><a href="#">Software Architecture</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; <span id="currentYear">2023</span> Library Management System
+            Educational Website. Created for academic purposes. | Design:
+            Premium Light Theme
+          </p>
+        </div>
+      </div>
+    </footer>
+<script src="index.js"></script>
+    
+  </body>
+</html>
